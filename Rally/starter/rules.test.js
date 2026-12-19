@@ -1,0 +1,7 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const game = require('./rules.js')
+const deuce = Array.from('AB'.repeat(10))
+test('Ayu serves first',()=>assert.equal(game.read([]).server,'A'))
+test('two points move the serve to Budi',()=>assert.equal(game.read(['A','B']).server,'B'))
+test('11–9 ends the game',()=>assert.equal(game.read([...Array.from('AB'.repeat(9)),'A','A']).winner,'A'))
